@@ -1,61 +1,53 @@
-**語言 / Language:** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
-
-> **本部落格程式碼已遷移至 [Blog-mizuki](https://github.com/dreamnight16/Blog-mizuki)。**  
-> 此倉庫僅作歷史存檔保留。
+**語言：** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
 # 夢夜の小窩（已歸檔）
 
-> 大模型和影片製作相關喵～偶爾寫點別的技術棧和自己的想法。
+DreamNight 早期個人部落格的原始碼，僅作歷史紀錄保存。網站已經替換為：
 
-🔗 **線上訪問**：[https://dreamnight.net.cn](https://dreamnight.net.cn)
+- 現在的個人網站：<https://www.dreamnight.net.cn/>
+- 現在的部落格：<https://blog.dreamnight.net.cn/>
+- 現在的部落格原始碼：[Blog-mizuki](https://github.com/dreamnight16/Blog-mizuki)
 
----
+## 網站原本包含什麼
 
-## 關於這個部落格
+網站以 Astro 建置，曾發布於 `dreamnight.net.cn`。內容包含 Markdown 文章、專案列表、每週分析頁、ComiRadar 活動頁與 Vibe Coding 入門課程頁面。部分頁面讀取相關專案提供的本機資料快照：
 
-這是我的個人部落格，會寫技術內容和一些隨筆，想到什麼就聊什麼（笑）
+- [ComiRadar](https://github.com/dreamnight16/anime-con-radar) — `/anime-events` 的活動資料
+- [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) — `/weekly` 的每週分析
+- [see-ai](https://github.com/dreamnight16/see-ai) — `/learn` 的課程教材；目前的課程網站是 <https://learn.dreamnight.net.cn>
 
-有時候會記一些折騰程式碼的過程，有時候也會寫些有的沒的日常。沒有固定主題～
+## 技術堆疊
 
-## 用了什麼
+| 部分 | 實作 |
+| --- | --- |
+| 靜態網站 | Astro 4、React、Tailwind CSS |
+| 導覽 | Swup 頁面轉場、Framer Motion |
+| 內容 | Markdown 文章、YAML 與 Markdown 內容集合、KaTeX、Shiki |
+| 搜尋與留言 | Pagefind、Waline |
+| 主機代管 | Vercel |
 
-| 技術 | 用途 |
-|------|--------|
-| [Astro](https://astro.build/) | 生成靜態頁面 |
-| [React](https://reactjs.org/) | 互動元件 |
-| [Tailwind CSS](https://tailwindcss.com/) | 寫樣式 |
-| [Framer Motion](https://www.framer.com/motion/) | 動畫效果 |
-| [Waline](https://waline.js.org/) | 評論系統 |
-| [Pagefind](https://pagefind.app/) | 全文搜尋 |
-| Vercel | 部署託管 |
+## 本機開發
 
-## 本機執行
+儲存庫沒有固定 Node.js 版本；Astro 4 需要 Node.js 18.17.1+ 或 20.3+。安裝 pnpm 後執行：
 
 ```bash
-git clone https://github.com/dreamnight16/myBlog.git
-cd myBlog
-pnpm i
+pnpm install
 pnpm dev
 ```
 
-然後打開 `http://localhost:4321` 就能看到了。
+開發伺服器監聽 `http://localhost:4321`。
 
-## Powered By / 資料來源
+```bash
+pnpm build
+```
 
-- [ComiRadar](https://github.com/dreamnight16/ComiRadar) — 動漫演出資料，展示在 /anime-events
-- [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) — 每週深度分析，展示在 /weekly
-- [DreamCode](https://github.com/dreamnight16/DreamCode) — Vibe Coding 教學，展示在 /vibe-coding
+`pnpm build` 依序執行 `astro check`、`astro build` 與 `pagefind --site dist`。本儲存庫不再維護，這些指令描述的是原始設定，未定期驗證。
 
-## License
+## 說明
+
+- `/learn` 頁面連結到獨立部署的課程網站。
+- `src/content/` 與 `src/data/` 下的檔案是歷史快照，不再更新。
+
+## 授權
 
 [MIT](./LICENSE)
-
----
-
-<div align="center">
-
-**Language / 语言 / 言語**
-
-[**English**](README.md) | [**简体中文**](README.zh-CN.md) | [**繁體中文**](README.zh-Hant.md) | [**日本語**](README.ja.md)
-
-</div>

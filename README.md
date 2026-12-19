@@ -1,59 +1,53 @@
 **Language:** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-> **This blog has been replaced by [Blog-mizuki](https://github.com/dreamnight16/Blog-mizuki).**  
-> This repository is kept for historical reference only.
+# DreamNight's Blog (archived)
 
-# DreamNight's Blog (Archived)
+Source of DreamNight's earlier personal blog, kept for historical reference. The site has since been replaced:
 
-> About LLMs, video production, and random tech musings.
+- Current personal site: <https://www.dreamnight.net.cn/>
+- Current blog: <https://blog.dreamnight.net.cn/>
+- Current blog source: [Blog-mizuki](https://github.com/dreamnight16/Blog-mizuki)
 
-**Live at**: [https://dreamnight.net.cn](https://dreamnight.net.cn)
+## What the site contained
 
----
+The site was built with Astro and published at `dreamnight.net.cn`. It included Markdown posts, a project list, weekly analysis pages, a ComiRadar event listing, and a Vibe Coding course page. Some pages read local snapshots from related projects:
 
-## About
+- [ComiRadar](https://github.com/dreamnight16/anime-con-radar) — event data at `/anime-events`
+- [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) — weekly analyses at `/weekly`
+- [see-ai](https://github.com/dreamnight16/see-ai) — the course material behind `/learn`; the current course site is <https://learn.dreamnight.net.cn>
 
-My personal blog covering tech topics, coding adventures, and daily life. No fixed theme — whatever comes to mind.
+## Stack
 
-## Tech Stack
+| Component | Implementation |
+| --- | --- |
+| Static site | Astro 4, React, Tailwind CSS |
+| Navigation | Swup page transitions, Framer Motion |
+| Content | Markdown posts, YAML and Markdown content collections, KaTeX, Shiki |
+| Search and comments | Pagefind, Waline |
+| Hosting | Vercel |
 
-| Tech | Purpose |
-|------|---------|
-| [Astro](https://astro.build/) | Static site generation |
-| [React](https://reactjs.org/) | Interactive components |
-| [Tailwind CSS](https://tailwindcss.com/) | Styling |
-| [Framer Motion](https://www.framer.com/motion/) | Animations |
-| [Waline](https://waline.js.org/) | Comment system |
-| [Pagefind](https://pagefind.app/) | Full-text search |
-| Vercel | Hosting & deployment |
+## Local development
 
-## Local Development
+The repository does not pin a Node.js version; Astro 4 requires Node.js 18.17.1+ or 20.3+. Install pnpm and run:
 
 ```bash
-git clone https://github.com/dreamnight16/myBlog.git
-cd myBlog
-pnpm i
+pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:4321`.
+The dev server listens on `http://localhost:4321`.
 
-## Powered By
+```bash
+pnpm build
+```
 
-- [ComiRadar](https://github.com/dreamnight16/ComiRadar) — Anime events data, displayed at /anime-events
-- [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) — Weekly analysis, displayed at /weekly
-- [DreamCode](https://github.com/dreamnight16/DreamCode) — Vibe Coding course, displayed at /vibe-coding
+`pnpm build` runs `astro check`, `astro build`, and `pagefind --site dist`. The archive is not maintained; these commands describe the original setup and are not regularly verified.
+
+## Notes
+
+- The `/learn` page links to the separately hosted course site.
+- Files under `src/content/` and `src/data/` are a historical snapshot and are not updated.
 
 ## License
 
 [MIT](./LICENSE)
-
----
-
-<div align="center">
-
-**Language / 语言 / 言語**
-
-[**English**](README.md) | [**简体中文**](README.zh-CN.md) | [**繁體中文**](README.zh-Hant.md) | [**日本語**](README.ja.md)
-
-</div>
